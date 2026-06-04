@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Snake</h1>
+      <div class="scores">
+        <div class="score-box"><span class="score-label">Score</span><span class="score-val" id="score">0</span></div>
+        <div class="score-box"><span class="score-label">Best</span><span class="score-val" id="best">0</span></div>
+        <div class="score-box"><span class="score-label">Level</span><span class="score-val" id="level">1</span></div>
+      </div>
+      <div class="header-options">
+        <label class="wrap-toggle">
+          <input type="checkbox" id="wrapToggle"> Wrap walls
+        </label>
+      </div>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+      <!-- Active power-up indicator -->
+      <div class="powerup-hud" id="powerupHud"></div>
+
+      <!-- Start screen -->
+      <div class="overlay" id="startScreen">
+        <div class="overlay-content">
+          <div class="snake-icon">🐍</div>
+          <h2>Snake</h2>
+          <p>Arrow keys / WASD to move</p>
+          <p class="hint">Eat food to grow. Collect power-ups!</p>
+          <button id="startBtn" class="btn-primary">Play</button>
+        </div>
+      </div>
+
+      <!-- Game over screen -->
+      <div class="overlay hidden" id="gameOverScreen">
+        <div class="overlay-content">
+          <h2>Game Over</h2>
+          <p class="go-score">Score: <strong id="finalScore">0</strong></p>
+          <div id="initialsSection" class="hidden">
+            <p class="new-best-msg">🏆 Top 5 score! Enter your initials:</p>
+            <input type="text" id="initialsInput" maxlength="3" placeholder="AAA" class="initials-input">
+            <button id="saveScoreBtn" class="btn-primary">Save</button>
+          </div>
+          <button id="restartBtn" class="btn-primary">Play Again</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="leaderboard">
+      <h3>Top 5</h3>
+      <ol id="leaderboardList"></ol>
+    </div>
+
+    <!-- Mobile D-pad -->
+    <div class="dpad">
+      <button class="dpad-btn" data-dir="up">▲</button>
+      <div class="dpad-row">
+        <button class="dpad-btn" data-dir="left">◀</button>
+        <button class="dpad-btn dpad-center" data-dir="pause">⏸</button>
+        <button class="dpad-btn" data-dir="right">▶</button>
+      </div>
+      <button class="dpad-btn" data-dir="down">▼</button>
+    </div>
+
+    <div class="controls-hint">
+      <span>↑↓←→ or WASD · P pause</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
